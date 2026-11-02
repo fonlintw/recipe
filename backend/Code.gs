@@ -107,7 +107,55 @@ function getSheet() {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Pisco 酒譜')
     .addItem('補翻譯：已通過但還沒有英文的酒譜', 'translateMissing')
+    .addItem('更換照片：先點選要換照片的那一列', 'showPhotoDialog')
     .addToUi();
+}
+
+/* ---------- 更換照片：選好那一列，從電腦挑一張照片上傳 ---------- */
+function showPhotoDialog() {
+  const sh = SpreadsheetApp.getActiveSheet();
+  const row = sh.getActiveRange().getRow();
+  const ui = SpreadsheetApp.getUi();
+  if (sh.getName() !== SHEET_NAME || row < 2 || !sh.getRange(row, COL.id).getValue()) {
+    ui.alert('請先在「' + SHEET_NAME + '」工作表點一下要換照片的那一列酒譜，再按一次選單。');
+    return;
+  }
+  const name = String(sh.getRange(row, COL.name).getValue());
+  const html = HtmlService.createHtmlOutput(
+    '<div style="font-family:sans-serif;font-size:14px">' +
+    '<p>要更換照片的酒譜：<b>' + name.replace(/[<>&]/g, '') + '</b>（第 ' + row + ' 列）</p>' +
+    '<input type="file" id="f" accept="image/*"><p id="msg" style="color:#c0392b"></p>' +
+    '<button id="go" style="padding:8px 18px">上傳並更換</button></div>' +
+    '<script>' +
+    'document.getElementById("go").onclick=function(){' +
+    ' var f=document.getElementById("f").files[0], msg=document.getElementById("msg");' +
+    ' if(!f){msg.textContent="請先選一張照片";return;}' +
+    ' this.disabled=true; msg.style.color="#555"; msg.textContent="上傳中，請稍候…";' +
+    ' var img=new Image(); img.onload=function(){' +
+    '  var s=Math.min(1,1600/Math.max(img.width,img.height)), c=document.createElement("canvas");' +
+    '  c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);' +
+    '  c.getContext("2d").drawImage(img,0,0,c.width,c.height);' +
+    '  google.script.run.withSuccessHandler(function(){msg.textContent="完成！網站重新整理就會看到新照片。";setTimeout(google.script.host.close,1500);})' +
+    '   .withFailureHandler(function(e){msg.style.color="#c0392b";msg.textContent="失敗："+e.message;document.getElementById("go").disabled=false;})' +
+    '   .replacePhoto(' + row + ', c.toDataURL("image/jpeg",0.88));' +
+    ' }; img.src=URL.createObjectURL(f);' +
+    '};</script>'
+  ).setWidth(420).setHeight(220);
+  ui.showModalDialog(html, '更換酒譜照片');
+}
+
+function replacePhoto(row, dataUrl) {
+  const m = String(dataUrl || '').match(/^data:image\/jpeg;base64,(.+)$/);
+  if (!m) throw new Error('照片格式不正確');
+  const sh = getSheet();
+  const id = String(sh.getRange(row, COL.id).getValue());
+  const blob = Utilities.newBlob(Utilities.base64Decode(m[1]), 'image/jpeg', id + '-' + Date.now() + '.jpg');
+  const file = getFolder().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  const photo = 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w1600';
+  sh.getRange(row, COL.photo).setValue(photo);
+  sh.getRange(row, COL.photoPreview).setFormula('=IMAGE("' + photo + '")');
+  return photo;
 }
 
 /* ---------- 網站讀取酒譜（GET） ---------- */
