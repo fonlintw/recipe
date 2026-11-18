@@ -136,7 +136,6 @@
           <span class="kicker">${escapeHtml(optLabel('region', r.region))} · ${escapeHtml(brandName(r))}</span>
           <span class="feature-item-title">${escapeHtml(r.name)}</span>
           <span class="by">${t('byShort', escapeHtml(r.bartender))}</span>
-          <span class="date">${fmtDate(r.date)}</span>
         </span>
       </button>`).join('');
     window.observeReveal(box);
@@ -284,7 +283,6 @@
           <p class="card-meta">${t('byShort', escapeHtml(r.bartender))} · From <strong>${escapeHtml(r.bar)}</strong></p>
           <p class="card-flavors">${(r.flavors || []).map((f) => escapeHtml(optLabel('flavor', f))).join(' / ')}</p>
           <div class="card-foot">
-            <span>${ICONS.calendar}${fmtDate(r.date)}</span>
             <span>${ICONS.eye}${fmtViews(r.views)}</span>
           </div>
         </div>
@@ -366,7 +364,6 @@
       <p class="recipe-by">${t('by', escapeHtml(r.bartender), 'From <strong>' + escapeHtml(r.bar) + '</strong>')}</p>
       <div class="recipe-stats">
         <span>${ICONS.pin}${escapeHtml(countyLabel(r.county))} · ${escapeHtml(optLabel('region', r.region))}</span>
-        <span>${ICONS.calendar}${t('uploaded')} ${fmtDate(r.date)}</span>
         <span>${ICONS.eye}${fmtViews(r.views)} ${t('views')}</span>
         <button type="button" class="fav-inline share-inline">${ICONS.share}<span>${t('share')}</span></button>
       </div>
