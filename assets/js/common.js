@@ -107,6 +107,8 @@ const I18N = {
     by: (bartender, bar) => `<span class="by-name">By <strong>${bartender}</strong></span> · ${bar}`,
     footer: '酒譜由各調酒師投稿分享。請理性飲酒，未成年請勿飲酒。',
     warning: '未滿十八歲禁止飲酒',
+    cookieNote: '本網站使用 Cookie 統計瀏覽人次，以改善網站內容。',
+    cookieOk: '知道了',
     // 投稿表單
     sTitle: '投稿你的 Pisco 酒譜',
     sSub: '送出後會先由我們審核，通過後就會刊登在網站上。',
@@ -193,6 +195,8 @@ const I18N = {
     by: (bartender, bar) => `<span class="by-name">By <strong>${bartender}</strong></span> · ${bar}`,
     footer: 'Recipes are shared by bartenders. Please drink responsibly. Must be of legal drinking age.',
     warning: 'No drinking under 18',
+    cookieNote: 'We use cookies to count visits and improve this site.',
+    cookieOk: 'OK',
     sTitle: 'Submit your Pisco recipe',
     sSub: 'Submissions are reviewed before being published on the site.',
     secPhoto: 'Photo',
@@ -517,4 +521,18 @@ document.querySelectorAll('.footer-year').forEach((el) => { el.textContent = new
     const dlg = document.getElementById('brandModal');
     if (dlg) open(dlg);
   }
+})();
+
+/* ---------- Cookie 提示：第一次來的訪客看到，按「知道了」後不再出現 ---------- */
+(function () {
+  try { if (localStorage.getItem('pisco_cookie_ok')) return; } catch (e) {}
+  const bar = document.createElement('div');
+  bar.className = 'cookie-note';
+  bar.setAttribute('role', 'note');
+  bar.innerHTML = `<span>${t('cookieNote')}</span><button type="button">${t('cookieOk')}</button>`;
+  bar.querySelector('button').addEventListener('click', () => {
+    try { localStorage.setItem('pisco_cookie_ok', '1'); } catch (e) {}
+    bar.remove();
+  });
+  document.body.appendChild(bar);
 })();

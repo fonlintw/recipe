@@ -35,6 +35,8 @@
 
   /* ---------- 瀏覽數：同一個分頁期間，同一杯只算一次 ---------- */
   function countView(recipe) {
+    // Google Analytics：記錄哪一篇酒譜被點開
+    if (!isDemo && window.gtag) window.gtag('event', 'view_recipe', { recipe_name: recipe.name, recipe_id: recipe.id });
     const key = 'pisco_viewed_' + recipe.id;
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
     recipe.views = (recipe.views || 0) + 1;

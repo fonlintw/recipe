@@ -2,6 +2,16 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <!-- Google Analytics：記錄網站瀏覽人次 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1R2VL3DFHC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // 只統計正式網站，本機測試不算
+    if (location.hostname !== 'fonlintw.com') window['ga-disable-G-1R2VL3DFHC'] = true;
+    gtag('js', new Date());
+    gtag('config', 'G-1R2VL3DFHC');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pisco 學堂 | Pisco 101</title>
   <meta name="description" content="認識 Pisco：產地、規範、八種葡萄品種、Puro／Mosto Verde／Acholado 的差別，以及經典 Pisco 調酒。">
@@ -10,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=98">
+  <link rel="stylesheet" href="assets/css/style.css?v=99">
 </head>
 <body>
   <header class="site-header">
@@ -449,7 +459,7 @@
 
   <div class="alcohol-warning" role="note" data-i18n="warning">未滿十八歲禁止飲酒</div>
 
-  <script src="assets/js/common.js?v=98"></script>
+  <script src="assets/js/common.js?v=99"></script>
   <script>
     applyStaticI18n();
     setupLangToggle();
