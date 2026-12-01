@@ -44,7 +44,7 @@
     .pl-terms ul { margin: 0; padding-left: 1.2em; color: var(--text-2); font-size: 15px; }
     .pl-terms li + li { margin-top: 4px; }
     .pl-cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .pl-cta p { margin: 0; font-size: 14px; color: var(--text-2); }
+    .pl-cta p { margin: 0; font-size: 15px; color: var(--text-2); }
     .pl-dist { margin-top: 48px; }
     .pl-dist h2 { font-family: var(--font-serif); font-size: clamp(24px, 3vw, 30px); margin: 6px 0 6px; line-height: 1.2; }
     .pl-dist .lead { color: var(--text-2); font-size: 15px; margin: 0 0 20px; }
@@ -100,7 +100,6 @@
   </section>
 
   <main class="container pl-wrap">
-    <div class="pl-meta" id="plMeta"></div>
     <ul class="pl-list" id="plList"></ul>
 
     <section class="pl-dist">
@@ -111,8 +110,7 @@
     </section>
 
     <div class="pl-cta">
-      <a class="btn btn-primary" href="https://line.me/R/ti/p/@289trkhy">在 LINE 叫貨</a>
-      <p>叫貨請在「鳳林國際 店家專用」LINE 帳號直接留言，告訴我們酒款與數量。</p>
+      <p>請優先向經銷叫貨，如有需要也可向我們洽詢。</p>
     </div>
   </main>
 
@@ -165,10 +163,6 @@
 
     const fmt = (n) => 'NT$' + Number(n).toLocaleString('en-US');
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-    document.getElementById('plMeta').innerHTML =
-      `<span>報價日期 <b>${esc(PRICE_LIST.updated)}</b></span>` +
-      (PRICE_LIST.validUntil ? `<span>有效期限 <b>${esc(PRICE_LIST.validUntil)}</b></span>` : '');
 
     document.getElementById('plList').innerHTML = PRICE_LIST.products.map((p) => {
       const img = p.noImage
