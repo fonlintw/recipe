@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <!-- Google Analytics：記錄網站瀏覽人次 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1R2VL3DFHC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (location.hostname !== 'fonlintw.com') window['ga-disable-G-1R2VL3DFHC'] = true;
+    gtag('js', new Date());
+    gtag('config', 'G-1R2VL3DFHC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 店家專用頁：不讓搜尋引擎收錄，網站選單也不連過來，只從「店家專用」LINE 帳號的圖文選單進入 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>店家報價單 | FONLIN 鳳林國際</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="assets/img/porton-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=100">
+  <style>
+    .pl-wrap { padding-top: 32px; padding-bottom: 56px; }
+    .pl-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--text-2); margin: 0 0 20px; }
+    .pl-meta b { color: var(--text); font-weight: 600; }
+    .pl-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text); }
+    .pl-item { display: grid; grid-template-columns: 112px 1fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .pl-item img { width: 112px; height: 84px; object-fit: cover; border-radius: var(--radius); background: var(--bg-3); }
+    .pl-noimg { width: 112px; height: 84px; border-radius: var(--radius); background: var(--bg-2); display: grid; place-items: center; font: 600 11px var(--font-caps); letter-spacing: .12em; color: var(--text-3); }
+    .pl-kicker { font: 600 11px var(--font-caps); letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+    .pl-name { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.25; margin: 2px 0 0; }
+    .pl-en { font-size: 13px; color: var(--text-3); }
+    .pl-note { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+    .pl-price { text-align: right; white-space: nowrap; }
+    .pl-trade { font: 700 22px var(--font-sans); color: var(--accent); }
+    .pl-trade.ask { font-size: 15px; color: var(--text-2); font-weight: 500; }
+    .pl-tier { font-size: 13px; color: var(--text); margin-top: 2px; }
+      .pl-promo { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #fff; background: var(--accent); padding: 1px 8px; border-radius: 3px; }
+    .pl-retail { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .pl-terms { margin-top: 32px; background: var(--bg-2); border-radius: var(--radius); padding: 20px 24px; }
+    .pl-terms h2 { font-family: var(--font-serif); font-size: 20px; margin: 0 0 10px; }
+    .pl-terms ul { margin: 0; padding-left: 1.2em; color: var(--text-2); font-size: 15px; }
+    .pl-terms li + li { margin-top: 4px; }
+    .pl-cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .pl-cta p { margin: 0; font-size: 14px; color: var(--text-2); }
+    @media (max-width: 640px) {
+      .pl-item { grid-template-columns: 76px 1fr; gap: 14px; }
+      .pl-item img, .pl-noimg { width: 76px; height: 60px; }
+      .pl-price { grid-column: 2; text-align: left; }
+      .pl-name { font-size: 18px; }
+      .pl-terms { padding: 16px; }
+    }
+    @media print {
+      .site-header, .site-footer, .alcohol-warning, .pl-cta { display: none !important; }
+      .learn-hero { padding: 12px 0 !important; }
+      .pl-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="index.html">
+        <img class="logo" src="assets/img/porton-logo.png" alt="Pisco Portón">
+        <span class="brand-text">Pisco<br>Recipes</span>
+      </a>
+    </div>
+    <nav class="container main-nav">
+      <a href="index.html">Pisco 酒譜</a>
+      <a href="learn.html">Pisco 學堂</a>
+      <a href="trade-1d70fce8.html" class="active">店家報價單</a>
+    </nav>
+  </header>
+
+  <section class="learn-hero block-navy">
+    <div class="container">
+      <p class="eyebrow">Trade Price List</p>
+      <h1>店家報價單</h1>
+      <p class="sub">給酒吧、餐酒館與餐廳的進貨價格。叫貨請在「鳳林國際 店家專用」LINE 帳號按「我要叫貨」。</p>
+    </div>
+  </section>
+
+  <main class="container pl-wrap">
+    <div class="pl-meta" id="plMeta"></div>
+    <ul class="pl-list" id="plList"></ul>
+
+    <section class="pl-terms">
+      <h2>訂購說明</h2>
+      <ul id="plTerms"></ul>
+    </section>
+
+    <div class="pl-cta">
+      <a class="btn btn-primary" href="https://line.me/R/ti/p/@289trkhy">在 LINE 叫貨</a>
+      <p>週一至週五 09:00–21:00 由專人回覆</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="assets/img/fonlin-logo.png" alt="FONLIN 鳳林國際">
+      <div class="footer-info">
+        <p class="footer-company">鳳林國際有限公司</p>
+        <p class="footer-company-en">Fonlin International Co., Ltd.</p>
+        <p class="footer-copy">© <span class="footer-year">2026</span> FONLIN</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="alcohol-warning" role="note">未滿十八歲禁止飲酒</div>
+
+  <script>
+    /* ===========================================================
+       平常只要改這一段：
+       - trade：店家價（數字），還沒定就寫 null，頁面會顯示「請洽業務」
+       - tiers：量大優惠，例如 [{ qty: 6, price: 1100 }] 代表 6 瓶以上每瓶 1,100
+       - retail：建議售價（零售價）
+       - promo：優惠活動文字，例如 '長期活動 5 搭 1'；沒有就不用寫
+       =========================================================== */
+    const PRICE_LIST = {
+      updated: '2026-12-01',   // 報價日期
+      validUntil: '',          // 價格有效期限，例如 '2027-03-31'；不寫就不顯示
+      terms: [
+        '價格為新台幣，每瓶計價。',
+        '叫貨方式：在「鳳林國際 店家專用」LINE 帳號按「我要叫貨」，告訴我們酒款、品種與數量。',
+        '付款後 2–3 個工作天出貨。',
+        // 有最低訂購量、運費、月結等規則，加在這裡，例如：'滿 6 瓶免運。'
+      ],
+      products: [
+        { id: 'porton',    kicker: 'Pisco · Mosto Verde', name: '波頓皮斯可', en: 'Pisco Portón',
+          note: '義大利（綠）／特濃情（橘）／綜合（銀）', retail: 1480, trade: 1200, tiers: [] },
+        { id: 'caravedo',  kicker: 'Pisco · Puro', name: '加勒維多皮斯可', en: 'Pisco La Caravedo',
+          note: '特濃情（黃）／酷班妲（紅）／綜合（銀）', retail: 880, trade: 650, tiers: [], promo: '長期活動 5 搭 1' },
+        { id: 'amazonian', kicker: 'Gin', name: '亞馬遜琴酒', en: 'Amazonian Gin',
+          note: '', retail: 1180, trade: 1050, tiers: [] },
+        { id: 'ginca',     kicker: 'Gin', name: '印加人琴酒', en: "G'inca Peruvian Gin",
+          note: '', retail: 980, trade: 900, tiers: [] },
+        { id: 'london',    kicker: 'Gin', name: 'London to Lima 琴酒', en: 'London to Lima Gin',
+          note: '', retail: 1680, trade: 1400, tiers: [], noImage: true },
+        { id: 'chuncho',   kicker: 'Bitters', name: '秘魯村丘族苦精', en: 'Amargo Chuncho Bitters',
+          note: 'Pisco Sour 必備', retail: 480, trade: 380, tiers: [] },
+      ],
+    };
+
+    const fmt = (n) => 'NT$' + Number(n).toLocaleString('en-US');
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    document.getElementById('plMeta').innerHTML =
+      `<span>報價日期 <b>${esc(PRICE_LIST.updated)}</b></span>` +
+      (PRICE_LIST.validUntil ? `<span>有效期限 <b>${esc(PRICE_LIST.validUntil)}</b></span>` : '');
+
+    document.getElementById('plList').innerHTML = PRICE_LIST.products.map((p) => {
+      const img = p.noImage
+        ? `<div class="pl-noimg">GIN</div>`
+        : `<img src="assets/img/products/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy">`;
+      const trade = p.trade
+        ? `<div class="pl-trade">${fmt(p.trade)}</div>`
+        : `<div class="pl-trade ask">店家價請洽業務</div>`;
+      const tiers = (p.tiers || []).map((t) => `<div class="pl-tier">${t.qty} 瓶以上 ${fmt(t.price)}／瓶</div>`).join('');
+      return `<li class="pl-item">
+        ${img}
+        <div>
+          <div class="pl-kicker">${esc(p.kicker)}</div>
+          <div class="pl-name">${esc(p.name)}</div>
+          <div class="pl-en">${esc(p.en)}</div>
+          ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}
+        </div>
+        <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-promo">${esc(p.promo)}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
+      </li>`;
+    }).join('');
+
+    document.getElementById('plTerms').innerHTML = PRICE_LIST.terms.map((t) => `<li>${esc(t)}</li>`).join('');
+  </script>
+</body>
+</html>
