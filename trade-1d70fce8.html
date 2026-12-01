@@ -265,7 +265,7 @@
           ${f.specs ? `<dl class="pi-specs">${f.specs.map((x, i) => `<div><dt>${['產地', '容量', '酒精濃度'][i]}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>` : ''}
           <p class="pi-desc">${esc(f.desc)}</p>
           ${f.variants ? `<ul class="pi-var">${f.variants.map((v) => `<li><b>${esc(v.name)}</b><p>${esc(v.text)}</p></li>`).join('')}</ul>` : ''}
-          ${f.flavor || f.tags ? `<div class="pi-sec"><div class="pi-label">風味</div>${f.flavor ? `<p class="pi-flavor">${esc(f.flavor)}</p>` : ''}${f.tags ? `<div class="pi-tags">${f.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}</div>` : ''}`;
+          ${f.flavor ? `<div class="pi-sec"><div class="pi-label">風味</div><p class="pi-flavor">${esc(f.flavor)}</p></div>` : ''}`;
         dlg.showModal();
         dlg.querySelector('.pi-panel').scrollTop = 0;
         document.body.classList.add('no-scroll');
