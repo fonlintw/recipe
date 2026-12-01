@@ -84,6 +84,32 @@
       .pl-dist { margin-top: 36px; scroll-margin-top: 16px; }
       .pl-terms { padding: 16px; }
     }
+    .pl-item.is-link { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .pl-item.is-link:hover .pl-name { color: var(--accent); }
+    .pl-more { display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .pl-more svg { width: 14px; height: 14px; }
+    #plInfo { width: min(520px, calc(100% - 32px)); height: auto; margin: auto; }
+    #plInfo .pi-panel { position: relative; background: var(--bg, #fff); border-radius: 14px; overflow: hidden; max-height: calc(100dvh - 48px); overflow-y: auto; }
+    #plInfo .pi-img { background: var(--bg-2); display: grid; place-items: center; padding: 16px; }
+    #plInfo .pi-img img { width: 100%; max-height: 300px; object-fit: contain; display: block; }
+    #plInfo .pi-close { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.15); display: grid; place-items: center; cursor: pointer; color: var(--text); }
+    #plInfo .pi-close svg { width: 18px; height: 18px; }
+    #plInfo .pi-body { padding: 18px 22px 24px; }
+    #plInfo .pi-name { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin: 2px 0 0; line-height: 1.25; }
+    #plInfo .pi-en { font-size: 14px; color: var(--text-3); }
+    #plInfo .pi-specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+    #plInfo .pi-specs span { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); }
+    #plInfo .pi-desc { font-size: 16px; line-height: 1.75; margin: 14px 0 0; color: var(--text); }
+    #plInfo .pi-var { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    #plInfo .pi-var li { background: var(--bg-2); border-radius: var(--radius); padding: 10px 14px; font-size: 15px; line-height: 1.6; }
+    #plInfo .pi-var b { display: block; font-size: 15px; }
+    #plInfo .pi-flavor { margin: 14px 0 0; font-size: 15px; color: var(--text-2); line-height: 1.7; }
+    #plInfo .pi-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    @media (max-width: 640px) {
+      #plInfo { width: 100%; height: auto; max-height: none; margin: 0; inset: auto 0 0 0; }
+      #plInfo .pi-panel { border-radius: 16px 16px 0 0; max-height: 88dvh; }
+      #plInfo .pi-img img { max-height: 240px; }
+    }
     @media print {
       .site-header, .site-footer, .alcohol-warning, .pl-cta { display: none !important; }
       .learn-hero { padding: 12px 0 !important; }
@@ -136,6 +162,14 @@
     </div>
   </footer>
 
+  <dialog id="plInfo" aria-labelledby="piName">
+    <div class="pi-panel">
+      <button type="button" class="pi-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="pi-img"><img id="piImg" alt=""></div>
+      <div class="pi-body" id="piBody"></div>
+    </div>
+  </dialog>
+
   <div class="alcohol-warning" role="note">未滿十八歲禁止飲酒</div>
 
   <script>
@@ -159,17 +193,22 @@
       ],
       products: [
         { id: 'porton',    kicker: 'Pisco · Mosto Verde', name: '波頓皮斯可', en: 'Pisco Portón',
-          note: '綜合葡萄（銀）', retail: 1480, trade: 1200, tiers: [] },
+          note: '綜合葡萄（銀）', retail: 1480, trade: 1200, tiers: [],
+          info: { specs: ['秘魯', '750ml', '43%'], desc: 'Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。綜合葡萄（Acholado）多品種混釀，純飲、Pisco Sour 或 Capitán 等經典調酒都很適合。', flavor: '兼具結構與花果香氣，口感圓潤平衡。', tags: ['花果香', '圓潤', '平衡'] } },
         { id: 'caravedo',  kicker: 'Pisco · Puro', name: '加勒維多皮斯可', en: 'Pisco La Caravedo',
-          note: '特濃情（黃）／酷班妲（紅）', retail: 880, trade: 650, tiers: [], promo: '長期活動 5 搭 1', promoNote: '(每瓶約 NT$542)' },
+          note: '特濃情（黃）／酷班妲（紅）', retail: 880, trade: 650, tiers: [], promo: '長期活動 5 搭 1', promoNote: '(每瓶約 NT$542)',
+          info: { specs: ['秘魯', '750ml', '41%'], desc: 'Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。', variants: [ { name: '特濃情葡萄（黃）Torontel', text: '熱帶水果與花香濃郁，香氣在氣泡中最能展現，適合 Chilcano 等長飲調酒。' }, { name: '酷班妲葡萄（紅）Quebranta', text: '秘魯最具代表性的品種，結構紮實，帶青香蕉、堅果與泥土調性，撐得住 Pisco Sour 這類酸甜調酒。' } ] } },
         { id: 'amazonian', kicker: 'Gin', name: '亞馬遜琴酒', en: 'Amazonian Gin',
-          note: '', retail: 1180, trade: 1050, tiers: [] },
+          note: '', retail: 1180, trade: 1050, tiers: [],
+          info: { specs: ['秘魯', '700ml', '41%'], desc: '秘魯製作，加入卡姆果、燈籠果、印加果等亞馬遜水果以及堅果。', flavor: '熱帶果香明亮。', tags: ['卡姆果', '燈籠果', '印加果'] } },
         { id: 'ginca',     kicker: 'Gin', name: '印加人琴酒', en: "G'inca Peruvian Gin",
-          note: '', retail: 1080, trade: 900, tiers: [] },
+          note: '', retail: 1080, trade: 900, tiers: [],
+          info: { specs: ['秘魯', '700ml', '40%'], desc: '結合秘魯三種氣候的植物，這是秘魯第一瓶精緻琴酒。', flavor: '安地斯的草本、沿海的柑橘、熱帶雨林的甘蔗。', tags: ['安地斯草本', '柑橘', '甘蔗'] } },
         { id: 'london',    kicker: 'Gin', name: 'London to Lima 琴酒', en: 'London to Lima Gin',
           note: '', retail: 1680, trade: 1400, tiers: [] },
         { id: 'chuncho',   kicker: 'Bitters', name: '秘魯村丘族苦精', en: 'Amargo Chuncho Bitters',
-          note: '', badge: 'Pisco Sour 必備', retail: 480, trade: 380, tiers: [] },
+          note: '', badge: 'Pisco Sour 必備', retail: 480, trade: 380, tiers: [],
+          info: { specs: ['秘魯', '75ml', '40%'], desc: '秘魯經典苦精，Pisco Sour 的傳統必備材料。', flavor: '聞起來甜甜的，味道卻有八角與肉桂香。', tags: ['八角', '肉桂'] } },
       ],
     };
 
@@ -184,17 +223,54 @@
         ? `<div class="pl-trade">${fmt(p.trade)}</div>`
         : `<div class="pl-trade ask">店家價請洽業務</div>`;
       const tiers = (p.tiers || []).map((t) => `<div class="pl-tier">${t.qty} 瓶以上 ${fmt(t.price)}／瓶</div>`).join('');
-      return `<li class="pl-item">
+      return `<li class="pl-item${p.info ? ' is-link' : ''}" data-id="${p.id}"${p.info ? ' role="button" tabindex="0"' : ''}>
         ${img}
         <div>
           <div class="pl-kicker">${esc(p.kicker)}</div>
           <div class="pl-name">${esc(p.name)}</div>
           <div class="pl-en">${esc(p.en)}</div>
-          ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}${p.badge ? `<div class="pl-badge"><span class="tag">${esc(p.badge)}</span></div>` : ''}
+          ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}${p.badge ? `<div class="pl-badge"><span class="tag">${esc(p.badge)}</span></div>` : ''}${p.info ? `<div class="pl-more">酒款介紹<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div>` : ''}
         </div>
         <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-deal"><div class="pl-promo">${esc(p.promo)}</div>${p.promoNote ? `<div class="pl-tier">${esc(p.promoNote)}</div>` : ''}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
       </li>`;
     }).join('');
+
+    /* 點酒款跳出介紹（內容取自線上酒展） */
+    (function () {
+      const dlg = document.getElementById('plInfo');
+      const body = document.getElementById('piBody');
+      const img = document.getElementById('piImg');
+      function openInfo(id) {
+        const p = PRICE_LIST.products.find((x) => x.id === id);
+        if (!p || !p.info) return;
+        const f = p.info;
+        img.src = `assets/img/products/${p.id}.jpg`;
+        img.alt = p.name;
+        body.innerHTML = `
+          <div class="pl-kicker">${esc(p.kicker)}</div>
+          <h2 class="pi-name" id="piName">${esc(p.name)}</h2>
+          <div class="pi-en">${esc(p.en)}</div>
+          ${f.specs ? `<div class="pi-specs">${f.specs.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+          <p class="pi-desc">${esc(f.desc)}</p>
+          ${f.variants ? `<ul class="pi-var">${f.variants.map((v) => `<li><b>${esc(v.name)}</b>${esc(v.text)}</li>`).join('')}</ul>` : ''}
+          ${f.flavor ? `<p class="pi-flavor">${esc(f.flavor)}</p>` : ''}
+          ${f.tags ? `<div class="pi-tags">${f.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}`;
+        dlg.showModal();
+        dlg.querySelector('.pi-panel').scrollTop = 0;
+        document.body.classList.add('no-scroll');
+      }
+      document.getElementById('plList').addEventListener('click', (e) => {
+        const li = e.target.closest('.pl-item.is-link');
+        if (li) openInfo(li.dataset.id);
+      });
+      document.getElementById('plList').addEventListener('keydown', (e) => {
+        const li = e.target.closest('.pl-item.is-link');
+        if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInfo(li.dataset.id); }
+      });
+      dlg.querySelector('.pi-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => document.body.classList.remove('no-scroll'));
+    })();
 
 
     /* 配合經銷商：name 是常用名稱，company 是公司全名（不確定就留空） */
