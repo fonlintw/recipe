@@ -77,8 +77,11 @@
       .pl-region .dc { font-size: 13px; }
       .pl-price { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; text-align: left; white-space: normal; background: var(--bg-2); border-radius: var(--radius); padding: 10px 14px; }
       .pl-trade { font-size: 24px; }
-      .pl-promo, .pl-tier { margin-top: 0; }
-      .pl-retail { margin: 0 0 0 auto; font-size: 13px; }
+      .pl-trade { order: 1; }
+      .pl-retail { order: 2; margin: 0 0 0 auto; font-size: 13px; }
+      .pl-deal { order: 3; flex-basis: 100%; display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
+      .pl-deal .pl-promo, .pl-deal .pl-tier { margin-top: 0; }
+      .pl-deal .pl-tier { font-size: 14px; color: var(--text-2); }
       .pl-dist { margin-top: 36px; scroll-margin-top: 16px; }
       .pl-terms { padding: 16px; }
     }
@@ -190,7 +193,7 @@
           <div class="pl-en">${esc(p.en)}</div>
           ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}${p.badge ? `<div class="pl-badge"><span class="tag">${esc(p.badge)}</span></div>` : ''}
         </div>
-        <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-promo">${esc(p.promo)}</div>` : ''}${p.promoNote ? `<div class="pl-tier">${esc(p.promoNote)}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
+        <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-deal"><div class="pl-promo">${esc(p.promo)}</div>${p.promoNote ? `<div class="pl-tier">${esc(p.promoNote)}</div>` : ''}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
       </li>`;
     }).join('');
 
