@@ -78,7 +78,7 @@
     <div class="container">
       <p class="eyebrow">Trade Price List</p>
       <h1>店家報價單</h1>
-      <p class="sub">給酒吧、餐酒館與餐廳的進貨價格。叫貨請在「鳳林國際 店家專用」LINE 帳號按「我要叫貨」。</p>
+      <p class="sub">給酒吧、餐酒館與餐廳的進貨價格。<br>叫貨請在「鳳林國際 店家專用」LINE 帳號按「我要叫貨」。</p>
     </div>
   </section>
 
@@ -116,6 +116,7 @@
        - trade：店家價（數字），還沒定就寫 null，頁面會顯示「請洽業務」
        - tiers：量大優惠，例如 [{ qty: 6, price: 1100 }] 代表 6 瓶以上每瓶 1,100
        - retail：建議售價（零售價）
+       - promoNote：活動後的價格說明，例如 '6 瓶 NT$3,250'
        - promo：優惠活動文字，例如 '長期活動 5 搭 1'；沒有就不用寫
        =========================================================== */
     const PRICE_LIST = {
@@ -131,11 +132,11 @@
         { id: 'porton',    kicker: 'Pisco · Mosto Verde', name: '波頓皮斯可', en: 'Pisco Portón',
           note: '義大利（綠）／特濃情（橘）／綜合（銀）', retail: 1480, trade: 1200, tiers: [] },
         { id: 'caravedo',  kicker: 'Pisco · Puro', name: '加勒維多皮斯可', en: 'Pisco La Caravedo',
-          note: '特濃情（黃）／酷班妲（紅）／綜合（銀）', retail: 880, trade: 650, tiers: [], promo: '長期活動 5 搭 1' },
+          note: '特濃情（黃）／酷班妲（紅）／綜合（銀）', retail: 880, trade: 650, tiers: [], promo: '長期活動 5 搭 1', promoNote: '6 瓶 NT$3,250（每瓶約 NT$542）' },
         { id: 'amazonian', kicker: 'Gin', name: '亞馬遜琴酒', en: 'Amazonian Gin',
           note: '', retail: 1180, trade: 1050, tiers: [] },
         { id: 'ginca',     kicker: 'Gin', name: '印加人琴酒', en: "G'inca Peruvian Gin",
-          note: '', retail: 980, trade: 900, tiers: [] },
+          note: '', retail: 1080, trade: 900, tiers: [] },
         { id: 'london',    kicker: 'Gin', name: 'London to Lima 琴酒', en: 'London to Lima Gin',
           note: '', retail: 1680, trade: 1400, tiers: [], noImage: true },
         { id: 'chuncho',   kicker: 'Bitters', name: '秘魯村丘族苦精', en: 'Amargo Chuncho Bitters',
@@ -166,7 +167,7 @@
           <div class="pl-en">${esc(p.en)}</div>
           ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}
         </div>
-        <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-promo">${esc(p.promo)}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
+        <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-promo">${esc(p.promo)}</div>` : ''}${p.promoNote ? `<div class="pl-tier">${esc(p.promoNote)}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
       </li>`;
     }).join('');
 
