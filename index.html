@@ -46,6 +46,20 @@
       <a href="index.html" class="active" data-i18n="navRecipes">Pisco 酒譜</a>
       <a href="learn.html" data-i18n="navLearn">Pisco 學堂</a>
     </nav>
+    <script>
+      /* 從店家報價單進來的人，其他頁面的選單也會出現「店家報價單」 */
+      (function () {
+        try {
+          var u = localStorage.getItem('fonlin_trade_page');
+          if (!u || !/^trade-[a-z0-9]+\.html$/.test(u)) return;
+          var nav = document.currentScript.previousElementSibling;
+          var a = document.createElement('a');
+          a.href = u;
+          a.textContent = '店家報價單';
+          nav.appendChild(a);
+        } catch (e) {}
+      })();
+    </script>
   </header>
 
   <section class="intro block-navy">
