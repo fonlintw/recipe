@@ -47,7 +47,8 @@
       (function () {
         try {
           var u = localStorage.getItem('fonlin_trade_page');
-          if (!u || !/^trade-[a-z0-9]+\.html$/.test(u)) return;
+          if (u && /^trade-[a-z0-9]+\.html$/.test(u)) u = '/' + u;
+          if (!u || !/^\/trade-[a-z0-9]+\.html$/.test(u)) return;
           var nav = document.currentScript.previousElementSibling;
           var a = document.createElement('a');
           a.href = u;
