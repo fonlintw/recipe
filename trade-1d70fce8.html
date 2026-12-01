@@ -34,6 +34,8 @@
     .pl-name { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.25; margin: 2px 0 0; }
     .pl-en { font-size: 13px; color: var(--text-3); }
     .pl-note { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+    .pl-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 12px 4px 8px; border-radius: 999px; background: #FBF1E3; border: 1px solid #EED9BC; color: #8A5414; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+    .pl-badge svg { width: 18px; height: 18px; flex: none; }
     .pl-price { text-align: right; white-space: nowrap; }
     .pl-trade { font: 700 22px var(--font-sans); color: var(--accent); }
     .pl-trade.ask { font-size: 15px; color: var(--text-2); font-weight: 500; }
@@ -135,6 +137,7 @@
        - tiers：量大優惠，例如 [{ qty: 6, price: 1100 }] 代表 6 瓶以上每瓶 1,100
        - retail：建議售價（零售價）
        - promoNote：活動後的價格說明，例如 '6 瓶 NT$3,250'
+       - badge：暖色小標籤，例如 'Pisco Sour 必備'
        - promo：優惠活動文字，例如 '長期活動 5 搭 1'；沒有就不用寫
        =========================================================== */
     const PRICE_LIST = {
@@ -158,7 +161,7 @@
         { id: 'london',    kicker: 'Gin', name: 'London to Lima 琴酒', en: 'London to Lima Gin',
           note: '', retail: 1680, trade: 1400, tiers: [] },
         { id: 'chuncho',   kicker: 'Bitters', name: '秘魯村丘族苦精', en: 'Amargo Chuncho Bitters',
-          note: 'Pisco Sour 的靈魂，最後那幾滴香氣，少了它就不對味', retail: 480, trade: 380, tiers: [] },
+          note: '', badge: 'Pisco Sour 必備', retail: 480, trade: 380, tiers: [] },
       ],
     };
 
@@ -179,7 +182,7 @@
           <div class="pl-kicker">${esc(p.kicker)}</div>
           <div class="pl-name">${esc(p.name)}</div>
           <div class="pl-en">${esc(p.en)}</div>
-          ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}
+          ${p.note ? `<div class="pl-note">${esc(p.note)}</div>` : ''}${p.badge ? `<div class="pl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z" fill="#F6E3C6"/><path d="M12 13v6"/><path d="M8 20h8"/><path d="M6.5 8.2c1.6.9 3.4 1.3 5.5 1.3s3.9-.4 5.5-1.3" stroke-width="1.2"/></svg>${esc(p.badge)}</div>` : ''}
         </div>
         <div class="pl-price">${trade}${tiers}${p.promo ? `<div class="pl-promo">${esc(p.promo)}</div>` : ''}${p.promoNote ? `<div class="pl-tier">${esc(p.promoNote)}</div>` : ''}<div class="pl-retail">建議售價 ${fmt(p.retail)}</div></div>
       </li>`;
