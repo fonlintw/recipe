@@ -244,12 +244,14 @@ const I18N = {
 };
 
 /* ---------- 語言 ---------- */
+// 一律預設中文；按「EN」切換只在同一次瀏覽有效（關掉頁面就回到中文）
 function getLang() {
   try {
-    const saved = localStorage.getItem('pisco_lang');
+    localStorage.removeItem('pisco_lang');
+    const saved = sessionStorage.getItem('pisco_lang');
     if (saved === 'zh' || saved === 'en') return saved;
   } catch (e) {}
-  return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return 'zh';
 }
 window.LANG = getLang();
 
@@ -290,7 +292,7 @@ function setupLangToggle(onChange) {
   if (!toggle) return;
   toggle.addEventListener('click', () => {
     window.LANG = window.LANG === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('pisco_lang', window.LANG); } catch (e) {}
+    try { sessionStorage.setItem('pisco_lang', window.LANG); } catch (e) {}
     applyStaticI18n();
     if (onChange) onChange();
   });
