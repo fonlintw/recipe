@@ -438,7 +438,7 @@ const GLOSSARY = [
   ['薑汁汽水', ' ginger ale '], ['薑汁啤酒', ' ginger beer '], ['通寧水', ' tonic water '], ['蘇打水', ' soda water '],
   ['簡易糖漿', ' simple syrup '], ['純糖漿', ' simple syrup '], ['鳳梨糖漿', ' pineapple syrup '], ['楓糖糖漿', ' maple syrup '],
   ['楓糖漿', ' maple syrup '], ['蜂蜜糖漿', ' honey syrup '], ['接骨木花糖漿', ' elderflower syrup '], ['糖漿', ' syrup '], ['蛋白', ' egg white '],
-  ['安格仕苦精', ' Angostura bitters '], ['柑橘苦精', ' orange bitters '], ['苦精', ' bitters '],
+  ['安格仕苦精', ' Angostura bitters '], ['村丘族苦精', ' Amargo Chuncho bitters '], ['柑橘苦精', ' orange bitters '], ['苦精', ' bitters '],
   ['不甜香艾酒', ' dry vermouth '], ['甜香艾酒', ' sweet vermouth '], ['香艾酒', ' vermouth '], ['冰球', ' ice ball '], ['大冰塊', ' large ice cube '], ['碎冰', ' crushed ice '],
   ['補滿', ' top up '], ['顆', ' '],
 ];
