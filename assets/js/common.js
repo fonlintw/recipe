@@ -245,11 +245,14 @@ const I18N = {
 
 /* ---------- 語言 ---------- */
 // 一律預設中文；按「EN」切換只在同一次瀏覽有效（關掉頁面就回到中文）
+// 一律從中文開始；只有在站內換頁（例如酒譜 → 學堂）時，才沿用剛剛切換的英文
 function getLang() {
   try {
     localStorage.removeItem('pisco_lang');
-    const saved = sessionStorage.getItem('pisco_lang');
-    if (saved === 'zh' || saved === 'en') return saved;
+    let fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (fromSite && sessionStorage.getItem('pisco_lang') === 'en') return 'en';
+    sessionStorage.removeItem('pisco_lang');
   } catch (e) {}
   return 'zh';
 }
