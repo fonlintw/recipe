@@ -928,3 +928,9 @@ html[lang="zh-Hant"] .badge { letter-spacing: .04em; font-family: inherit; font-
 .cookie-note button { flex-shrink: 0; background: var(--navy); color: #fff; border: 0; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
 /* 首頁說明：「找靈感…」固定從第二行開始 */
 [data-i18n="heroSub"] { white-space: pre-line; }
+/* 頁首：logo 與「Pisco 酒譜／學堂」分頁之間的灰線（和分頁下方的灰線一樣，滿版寬） */
+.site-header { overflow-x: clip; }
+.header-top { position: relative; }
+.header-top::after { content: ""; position: absolute; bottom: 0; left: calc(50% - 50vw); width: 100vw; border-bottom: 1px solid var(--line); }
+.main-nav { padding-top: 14px; }
+@media (max-width: 760px) { .main-nav { padding-top: 8px; } }
