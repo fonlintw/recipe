@@ -932,5 +932,6 @@ html[lang="zh-Hant"] .badge { letter-spacing: .04em; font-family: inherit; font-
 .site-header { overflow-x: clip; }
 .header-top { position: relative; }
 .header-top::after { content: ""; position: absolute; bottom: 0; left: calc(50% - 50vw); width: 100vw; border-bottom: 1px solid var(--line); }
+.header-top { padding-bottom: 22px; }
 .main-nav { padding-top: 14px; }
-@media (max-width: 760px) { .main-nav { padding-top: 8px; } }
+@media (max-width: 760px) { .header-top { padding-bottom: 14px; } .main-nav { padding-top: 8px; } }
