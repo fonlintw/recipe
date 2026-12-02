@@ -47,10 +47,11 @@
       <a href="learn.html" data-i18n="navLearn">Pisco 學堂</a>
     </nav>
     <script>
-      /* 從店家報價單進來的人，其他頁面的選單也會出現「店家報價單」 */
+      /* 從店家報價單進來的人，同一次瀏覽中其他頁面的選單也會出現「店家報價單」（關掉頁面就消失） */
       (function () {
         try {
-          var u = localStorage.getItem('fonlin_trade_page');
+          localStorage.removeItem('fonlin_trade_page');
+          var u = sessionStorage.getItem('fonlin_trade_page');
           if (u && /^trade-[a-z0-9]+\.html$/.test(u)) u = '/' + u;
           if (!u || !/^\/trade-[a-z0-9]+\.html$/.test(u)) return;
           var nav = document.currentScript.previousElementSibling;
